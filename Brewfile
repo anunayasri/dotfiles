@@ -3,7 +3,6 @@
 cask_args appdir: '/Applications'
 
 # Install editor
-
 brew 'nvim'
 
 # Install useful unix tools
@@ -13,6 +12,7 @@ brew 'curl'
 brew 'watch'
 
 # Install cli tools
+brew 'gh'
 brew 'fzf'
 brew 'ripgrep'
 brew 'zoxide'
