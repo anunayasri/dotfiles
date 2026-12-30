@@ -109,3 +109,6 @@ source ~/.shellrc
 
 # zprof
 
+
+# Added by Antigravity CLI installer
+export PATH="/Users/anunaya/.local/bin:$PATH"
