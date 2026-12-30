@@ -1,6 +1,8 @@
 # export HISTSIZE=10000       # number of lines to keep in memory
 # export HISTFILESIZE=10000   # number of lines to keep in the history file
 
+export PATH="/Users/anunaya/.local/bin:$PATH"
+
 # load git aliases
 source $HOME/.config/git/aliases.sh
 
