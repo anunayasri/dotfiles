@@ -62,11 +62,13 @@ return {
         'python',
 
         -- go stuff
-        -- 'go',
-        -- 'gomod'
+        'go',
+        'gomod',
 
         -- rust stuff
         'rust',
+
+        'sql',
       },
       -- Autoinstall tries to check for parsers on nvim startup. This breaks occasionally. Disable it.
       -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally

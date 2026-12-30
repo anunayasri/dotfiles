@@ -91,8 +91,17 @@ return {
 
       -- Python debugger config
 
-      require('dap-python').setup('$HOME/.myvenv/debugpy/bin/python')
-      require("dap-python").test_runner = "pytest"
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "python",
+        callback = function()
+          -- Debugpy must be installed in the virtual env
+          local venv = os.getenv("VIRTUAL_ENV")
+          local debugpy_python_path = (venv and vim.fs.joinpath(os.getenv("VIRTUAL_ENV"), "bin", "python")) or
+              "/usr/local/bin/python"
+          require('dap-python').setup(debugpy_python_path)
+          require("dap-python").test_runner = "pytest"
+        end,
+      })
     end
   },
 }

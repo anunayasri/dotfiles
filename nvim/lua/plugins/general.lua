@@ -104,4 +104,11 @@ return {
   -- Better view of diffs
   { "sindrets/diffview.nvim" },
 
+  -- Markdown
+  {
+    "dhruvasagar/vim-table-mode",
+    ft = 'markdown',
+
+  }
+
 }

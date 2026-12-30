@@ -292,6 +292,8 @@ return {
           -- python project
           'ruff',     -- python formatter & linter
           'pyright',  -- python intellisense
+          -- go project
+          -- 'gopls',
           -- rust project
           'rust_analyzer',
         },
@@ -336,5 +338,22 @@ return {
         end,
       }) -- end none_ls.setup()
     end
-  },     -- end none-ls.nvim
+  },     -- end null-ls.nvim
+
+  {
+    "ray-x/go.nvim",
+    event = { "CmdlineEnter" },
+    ft = { "go", 'gomod' },
+    config = function(lp, opts)
+      require("go").setup(opts)
+      local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
+      vim.api.nvim_create_autocmd("BufWritePre", {
+        pattern = "*.go",
+        callback = function()
+          require('go.format').goimports()
+        end,
+        group = format_sync_grp,
+      })
+    end,
+  }
 }
